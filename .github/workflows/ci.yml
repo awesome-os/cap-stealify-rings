@@ -18,6 +18,7 @@ jobs:
   test:
     name: Test (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
@@ -25,12 +26,29 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Node.js 24
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 24
 
       - name: Run tests
-        run: npm test
+        shell: bash
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const { spawnSync } = require("node:child_process");
+            const summary = process.env.GITHUB_STEP_SUMMARY;
+            const write = (line) => { if (summary) fs.appendFileSync(summary, line + "\n"); };
+            write("### Step Timings — " + (process.env.GITHUB_REPOSITORY || "repo") + " (" + process.platform + ")");
+            write("| Step | Duration | Status |");
+            write("| :--- | ---: | :--- |");
+            const t0 = performance.now();
+            const r = spawnSync("npm", ["test"], { stdio: "inherit", shell: process.platform === "win32" });
+            const ms = Math.round(performance.now() - t0);
+            const status = r.status === 0 ? "PASS" : `FAIL (exit ${r.status})`;
+            console.log(`[timing] npm test -> ${ms} ms (${(ms / 1000).toFixed(2)} s) [${status}]`);
+            write(`| \`npm test\` | ${ms} ms (${(ms / 1000).toFixed(2)} s) | ${status} |`);
+            process.exit(r.status ?? 1);
+          '
