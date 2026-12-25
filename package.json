@@ -1,0 +1,24 @@
+{
+  "name": "@awesome-os/cap-stealify-rings",
+  "version": "0.0.0-t07fc4f81.32d7776e.3931d97c.0",
+  "type": "module",
+  "description": "Verified JS/SharedArrayBuffer + Atomics lock-free ring buffers, atomic lease, bump arena, binary telemetry ring, and slice dispatch capability adapted from stealify-lang.",
+  "exports": {
+    ".": "./src/index.mts",
+    "./capability": "./src/capability.mts",
+    "./atomic-lease": "./src/atomic-lease.mts",
+    "./arena-allocator": "./src/arena-allocator.mts",
+    "./spsc-ring": "./src/spsc-ring.mts",
+    "./mpsc-ring": "./src/mpsc-ring.mts",
+    "./mpmc-ring": "./src/mpmc-ring.mts",
+    "./kpool-logger": "./src/kpool-logger.mts",
+    "./slice-dispatch": "./src/slice-dispatch.mts"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "Apache-2.0"
+}

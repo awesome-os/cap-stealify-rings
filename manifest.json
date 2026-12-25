@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.awesome-os.cap-stealify-rings",
+  "name": "Awesome-OS Stealify Rings Capability",
+  "version": "0.0.0-t07fc4f81.32d7776e.3931d97c.0",
+  "license": "Apache-2.0",
+  "author": "awesome-os",
+  "description": "Verified JavaScript SharedArrayBuffer + Atomics lock-free primitives adapted from stealify-lang: atomic-lease, arena-allocator, spsc-ring, mpsc-ring, mpmc-ring, kpool-logger, and slice-dispatch.",
+  "kinds": [
+    "runtime",
+    "library"
+  ],
+  "isolation": "section",
+  "zone": "runtime",
+  "plane": "core",
+  "specialize": true,
+  "defaultProfile": "x86_64-v3-b8g_v1@dispatch",
+  "provides": [
+    "rings.createAtomicLease",
+    "rings.createArena",
+    "rings.createSpsc",
+    "rings.createMpsc",
+    "rings.createMpmc",
+    "rings.createKPoolLogger",
+    "rings.createSliceDispatcher",
+    "rings.createSoAView"
+  ],
+  "requires": [],
+  "entryPoints": {
+    "main": "src/index.mts",
+    "capability": "src/capability.mts"
+  },
+  "triplet": {
+    "abi": "07fc4f81",
+    "signature": "32d7776e",
+    "impl": "3931d97c"
+  }
+}
